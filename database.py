@@ -28,3 +28,13 @@ def save_feedback(text: str, label: str, score: int, theme: str):
     )
     conn.commit()
     conn.close()
+
+
+def load_history():
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute("SELECT text, label, score, theme FROM feedback ORDER BY id DESC")
+    rows = [dict(row) for row in cursor.fetchall()]
+    conn.close()
+    return rows

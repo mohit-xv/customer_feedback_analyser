@@ -11,7 +11,7 @@ uv run streamlit run app.py
 import pandas as pd
 import requests
 import streamlit as st
-from database import init_db, save_results, load_history, DB_FILE
+from database import init_db, load_history, DB_FILE
 
 init_db()
 
